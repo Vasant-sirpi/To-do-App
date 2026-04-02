@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Task</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>📄 Task Details</h2>
+
+    <div class="task-box">
+        <p><strong>ID:</strong> {{ todo[0] }}</p>
+        <p><strong>Task:</strong> {{ todo[1] }}</p>
+    </div>
+
+    <br>
+
+    <a href="/update/{{ todo[0] }}" class="edit-btn">Edit</a>
+    <a href="/delete/{{ todo[0] }}" class="delete-btn">Delete</a>
+
+    <br><br>
+    <a href="/">⬅ Back to Home</a>
+</div>
+
+</body>
+</html>

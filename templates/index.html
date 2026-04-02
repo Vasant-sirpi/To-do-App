@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>📝 Todo List</h2>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter your task..." required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for todo in todos %}
+            <li>
+                <span>{{ todo[1] }}</span>
+                <a href="/delete/{{ todo[0] }}" class="delete-btn">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
